@@ -21,6 +21,8 @@ website:
         text: Text Analysis
       - href: penguin-simulation.qmd
         text: Simulation
+      - href: hirevue-interviews.qmd
+        text: Ethics
 
 format:
   html:

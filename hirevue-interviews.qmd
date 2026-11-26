@@ -1,0 +1,43 @@
+---
+title: "Who Gets to the Next Round?"
+author: "Aditya Arya"
+format: html
+---
+
+## Question
+
+What should candidates know when an automated interview score can affect whether they get to the next round? I picked this topic because I have been preparing for summer analyst interviews. I spend a lot of time choosing examples that show what I did and what I learned. I wanted to know what happens to those answers when a company uses software to score them.
+
+## What HireVue does
+
+HireVue lets employers ask candidates to record answers to interview questions. In 2019, the Electronic Privacy Information Center filed a complaint with the Federal Trade Commission questioning HireVue's use of facial analysis and what applicants were told about it (EPIC, 2019). In its 2026 statement, HireVue explains that its scoring system turns spoken answers into a transcript. The software uses the transcript to evaluate skills the employer is looking for, such as problem-solving. The employer decides how to use the score (HireVue, 2026).
+
+## Consent
+
+HireVue's example opt-out language says candidates can decline automated scoring and still answer the same interview questions (HireVue, 2026). If I were applying, I would want to know who reads my answers if I opt out and whether I have the same chance to advance. An applicant who thinks opting out might hurt their chances has a strong reason to agree to automated scoring. I think the employer should explain the alternative in the interview invitation, when applicants still have time to decide.
+
+## Accuracy of the transcript
+
+The score depends on what makes it into the transcript. A missed word can change the meaning of an answer. Koenecke et al. (2020) tested five commercial speech recognition systems. In their sample, the systems averaged 35 transcription errors per 100 words for Black speakers and 19 for white speakers. Those figures describe the systems they tested. For HireVue, the question I would ask is whether its own transcripts are equally accurate for different groups of applicants. If an employer is using the score to decide who moves on, a mistake in the transcript can matter even if the candidate gave a good answer.
+
+## Privacy
+
+A recorded answer can stay on file after the interview. It can include a candidate's name, details about past employers, or a personal example they shared to answer a question. HireVue's candidate FAQ says the employer chooses how long personal data is kept and handles requests to delete it (HireVue, n.d.). I can see why an employer might keep a recording long enough to review a decision. I would still want the invitation to say who can see the recording, how long it is kept, and who to contact to get it deleted.
+
+## A chance to correct an error
+
+If a recruiter mishears me on a call, I can clear it up right there. With a recorded interview, I might never see the transcript that was scored. HireVue says questions about a hiring decision go to the employer (HireVue, 2026). I think the employer should give applicants a contact for questions about the assessment. If a candidate reports an error that could have affected their score, someone should compare the transcript with the recording and reconsider the result if needed.
+
+## Why it matters
+
+A recorded interview can make scheduling easier for candidates and help employers review more applications. The employer also gets to choose whether to use the score and how much weight to give it. The candidate is the one who can lose a chance at the job if the transcript missed something or the score carried too much weight. I would be more comfortable with automated scoring if I knew what was being measured, had a clear choice about being scored that way, and could reach a person if something went wrong.
+
+## References
+
+Electronic Privacy Information Center (EPIC). (2019, November 6). [*Complaint and request for investigation, injunction, and other relief, In re HireVue, Inc.*](https://epic.org/wp-content/uploads/privacy/ftc/hirevue/EPIC_FTC_HireVue_Complaint.pdf) Federal Trade Commission.
+
+HireVue. (2026). [*2026 explainability statement.*](https://learn.hirevue.com/hubfs/Finalized%20Content/One%20Pagers/HV_2026_Explainability%20Statement.pdf)
+
+HireVue. (n.d.). *Frequently asked questions for candidates.* Retrieved November 26, 2026, from [https://www.hirevue.com/candidates/faq](https://www.hirevue.com/candidates/faq)
+
+Koenecke, A., Nam, A., Lake, E., Nudell, J., Quartey, M., Mengesha, Z., Toups, C., Rickford, J. R., Jurafsky, D., & Goel, S. (2020). Racial disparities in automated speech recognition. *Proceedings of the National Academy of Sciences, 117*(14), 7684–7689. [https://doi.org/10.1073/pnas.1915768117](https://doi.org/10.1073/pnas.1915768117)
