@@ -1,0 +1,181 @@
+---
+title: "Traffic Stops in Three California Cities"
+author: "Aditya Arya"
+format:
+  html:
+    code-fold: true
+execute:
+  echo: true
+  error: false
+  message: false
+---
+
+How did recorded vehicle stops vary by day of the week in Los Angeles, San Diego, and San Francisco in 2015? I also wanted to see which race category appeared most often in each city's records. I used the same dates and the same definition of a vehicle stop for all three cities. I counted each stop record once, including records with a missing race entry.
+
+## Which stops are included?
+
+I used the Los Angeles, San Diego, and San Francisco police department tables in the course database. Stanford standardized the records from each department. The `date` field gives the stop date, `type` identifies vehicle and pedestrian stops, and `subject_race` gives the race category in the standardized record. The [Stanford Open Policing Project data page](https://openpolicing.stanford.edu/data/) and [documentation for each department](https://github.com/stanford-policylab/opp/blob/master/data_readme.md) describe how the files were prepared.
+
+```{r}
+#| label: connect
+#| warning: false
+library(ggplot2)
+
+con_traffic <- DBI::dbConnect(
+  RMariaDB::MariaDB(),
+  dbname = "traffic",
+  host = Sys.getenv("TRAFFIC_HOST"),
+  user = Sys.getenv("TRAFFIC_USER"),
+  password = Sys.getenv("TRAFFIC_PWD"),
+  bigint = "numeric"
+)
+```
+
+```{sql}
+--| connection: con_traffic
+--| output.var: "coverage"
+SELECT 'Los Angeles' AS city, COUNT(*) AS stops,
+       MIN(date) AS first_date, MAX(date) AS last_date,
+       COUNT(DISTINCT date) AS recorded_days, COUNT(subject_race) AS non_null_race
+FROM ca_los_angeles_2020_04_01
+WHERE date >= '2015-01-01' AND date < '2016-01-01'
+  AND type = 'vehicular'
+UNION ALL
+SELECT 'San Diego' AS city, COUNT(*) AS stops,
+       MIN(date) AS first_date, MAX(date) AS last_date,
+       COUNT(DISTINCT date) AS recorded_days, COUNT(subject_race) AS non_null_race
+FROM ca_san_diego_2020_04_01
+WHERE date >= '2015-01-01' AND date < '2016-01-01'
+  AND type = 'vehicular'
+UNION ALL
+SELECT 'San Francisco' AS city, COUNT(*) AS stops,
+       MIN(date) AS first_date, MAX(date) AS last_date,
+       COUNT(DISTINCT date) AS recorded_days, COUNT(subject_race) AS non_null_race
+FROM ca_san_francisco_2020_04_01
+WHERE date >= '2015-01-01' AND date < '2016-01-01'
+  AND type = 'vehicular'
+ORDER BY city
+```
+
+```{r}
+#| label: stop-totals
+knitr::kable(
+  coverage,
+  col.names = c("City", "Vehicle stops", "First date", "Last date",
+                "Dates with stops", "Non-missing race entries"),
+  caption = "Recorded vehicle stops and race entries in 2015",
+  format.args = list(big.mark = ",", scientific = FALSE)
+)
+```
+
+Los Angeles recorded 384,006 vehicle stops, compared with 112,736 in San Diego and 85,998 in San Francisco. Counting distinct dates showed that each city had at least one vehicle stop on all 365 days. The last column counts every race entry except a SQL `NULL`. San Diego had 341 stops without a race entry, while the other two cities had a value in every row.
+
+## Which days had the most stops?
+
+```{sql}
+--| connection: con_traffic
+--| output.var: "weekday"
+SELECT 'Los Angeles' AS city, DAYNAME(date) AS weekday, COUNT(*) AS stops
+FROM ca_los_angeles_2020_04_01
+WHERE date >= '2015-01-01' AND date < '2016-01-01'
+  AND type = 'vehicular'
+GROUP BY DAYNAME(date)
+UNION ALL
+SELECT 'San Diego' AS city, DAYNAME(date) AS weekday, COUNT(*) AS stops
+FROM ca_san_diego_2020_04_01
+WHERE date >= '2015-01-01' AND date < '2016-01-01'
+  AND type = 'vehicular'
+GROUP BY DAYNAME(date)
+UNION ALL
+SELECT 'San Francisco' AS city, DAYNAME(date) AS weekday, COUNT(*) AS stops
+FROM ca_san_francisco_2020_04_01
+WHERE date >= '2015-01-01' AND date < '2016-01-01'
+  AND type = 'vehicular'
+GROUP BY DAYNAME(date)
+ORDER BY city, stops DESC
+```
+
+```{r}
+#| label: weekday-plot
+#| fig-width: 8
+#| fig-height: 3.8
+#| fig-alt: "Three bar charts show that Wednesday had the most recorded stops in Los Angeles and San Francisco, Tuesday had the most in San Diego, and Sunday had the fewest in all three."
+weekday_order <- c("Sunday", "Saturday", "Friday", "Thursday",
+                   "Wednesday", "Tuesday", "Monday")
+
+ggplot(weekday, aes(x = factor(weekday, levels = weekday_order),
+                    y = stops / 1000)) +
+  geom_col(fill = "#246b9c") +
+  facet_wrap(~ city, nrow = 1) +
+  coord_flip() +
+  labs(
+    title = "Vehicle stops by day of the week, 2015",
+    x = "Day of the week", y = "Recorded stops (thousands)",
+    caption = "Source: Stanford Open Policing Project"
+  )
+```
+
+Sunday had the fewest recorded stops in every city. In San Diego, Tuesday had 21,499 stops, more than twice Sunday's 10,147. Wednesday had the most stops in Los Angeles (65,599) and San Francisco (13,253). These bars show totals for the year. In 2015 there were 53 Thursdays and 52 of every other weekday, so Thursday had one extra day of records.
+
+## Which race categories appeared most often?
+
+```{sql}
+--| connection: con_traffic
+--| output.var: "race"
+SELECT 'Los Angeles' AS city, subject_race, COUNT(*) AS stops
+FROM ca_los_angeles_2020_04_01
+WHERE date >= '2015-01-01' AND date < '2016-01-01'
+  AND type = 'vehicular'
+GROUP BY subject_race
+UNION ALL
+SELECT 'San Diego' AS city, subject_race, COUNT(*) AS stops
+FROM ca_san_diego_2020_04_01
+WHERE date >= '2015-01-01' AND date < '2016-01-01'
+  AND type = 'vehicular'
+GROUP BY subject_race
+UNION ALL
+SELECT 'San Francisco' AS city, subject_race, COUNT(*) AS stops
+FROM ca_san_francisco_2020_04_01
+WHERE date >= '2015-01-01' AND date < '2016-01-01'
+  AND type = 'vehicular'
+GROUP BY subject_race
+ORDER BY city, stops DESC
+```
+
+```{r}
+#| label: race-plot
+#| fig-width: 8
+#| fig-height: 3.8
+#| fig-alt: "The largest recorded race category was Hispanic in Los Angeles and White in San Diego and San Francisco. San Diego also had 341 records with a missing race entry."
+race_values <- c(NA, "other", "white", "hispanic", "black",
+                 "asian/pacific islander")
+race_labels <- c("Missing", "Other", "White", "Hispanic", "Black",
+                 "Asian/Pacific Islander")
+
+ggplot(race, aes(x = factor(subject_race, levels = race_values,
+                            labels = race_labels, exclude = NULL),
+                 y = stops / 1000)) +
+  geom_col(fill = "#246b9c") +
+  facet_wrap(~ city, nrow = 1) +
+  coord_flip() +
+  labs(
+    title = "Vehicle stops by recorded race category, 2015",
+    x = "Recorded race category", y = "Recorded stops (thousands)",
+    caption = "Missing race entries: 341 in San Diego. Source: Stanford Open Policing Project"
+  )
+```
+
+Hispanic was the largest recorded category in Los Angeles, with 164,909 stops. White was the largest in San Diego (48,758) and San Francisco (29,867). The small bar labeled “Missing” accounts for all 341 San Diego stops with a SQL `NULL`. “Other” was a separate recorded category. No city returned an empty string, the text “NA,” or an “unknown” category among the selected records.
+
+```{r}
+#| label: disconnect
+DBI::dbDisconnect(con_traffic)
+```
+
+## Data citation
+
+Pierson, E., Simoiu, C., Overgoor, J., Corbett-Davies, S., Jenson, D., Shoemaker, A., Ramachandran, V., Barghouty, P., Phillips, C., Shroff, R., & Goel, S. (2020). A large-scale analysis of racial disparities in police stops across the United States. *Nature Human Behaviour, 4*, 736–745. [https://doi.org/10.1038/s41562-020-0858-1](https://doi.org/10.1038/s41562-020-0858-1)
+
+## Conclusion
+
+I found that Sunday had the fewest recorded vehicle stops in all three cities. San Francisco had only 2,183 more stops on its busiest day than on Sunday, compared with 11,352 more in San Diego. The most common recorded race category also differed across the cities. To compare how likely different groups were to be stopped, I would need to know how many people in each group were driving in each city.

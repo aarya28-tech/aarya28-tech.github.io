@@ -23,6 +23,8 @@ website:
         text: Simulation
       - href: hirevue-interviews.qmd
         text: Ethics
+      - href: traffic-stops.qmd
+        text: SQL
 
 format:
   html:
