@@ -25,6 +25,8 @@ website:
         text: Ethics
       - href: traffic-stops.qmd
         text: SQL
+      - href: traffic-stops-presentation.qmd
+        text: Traffic Stops Presentation
 
 format:
   html:
