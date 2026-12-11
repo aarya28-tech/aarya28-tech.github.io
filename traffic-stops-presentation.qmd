@@ -1,6 +1,6 @@
 ---
-title: "Vehicle stops in three California cities"
-subtitle: "How recorded stops varied by day in 2015"
+title: "Vehicle stops in three cities"
+subtitle: "Los Angeles, San Diego, and San Francisco in 2015"
 author: "Presented by Aditya Arya"
 date: "2026-12-11"
 date-format: "MMMM D, YYYY"
@@ -15,51 +15,13 @@ format:
     show-slide-number: all
     embed-resources: true
     transition: none
-    include-in-header:
-      text: |
-        <style>
-        :root {
-          --r-background-color: #f8f7f2;
-          --r-main-color: #20313a;
-          --r-heading-color: #20313a;
-          --r-main-font: Arial, sans-serif;
-          --r-heading-font: Arial, sans-serif;
-          --r-link-color: #2c6664;
-          --r-link-color-hover: #174745;
-          --r-main-font-size: 36px;
-        }
-        .reveal h2 { font-size: 1.6em; }
-        .reveal .slides #title-slide h1 { font-size: 2.08em; line-height: 1.08; max-width: 860px; margin-inline: auto; text-wrap: balance; }
-        .reveal .slides #title-slide .subtitle { color: #2c6664; font-weight: bold; }
-        .reveal .small-context { color: #526167; font-size: .68em; }
-        .reveal .city-counts { margin: 1.4em 0; }
-        .reveal .city-counts strong { color: #2c6664; font-size: 1.65em; }
-        .reveal .stop-chart { margin: .65em 0 .85em; }
-        .reveal .stop-chart figcaption { font-size: .83em; font-weight: bold; margin-bottom: .8em; }
-        .reveal .stop-row {
-          display: grid;
-          grid-template-columns: 5em minmax(0, 1fr);
-          gap: .45em;
-          align-items: center;
-          margin: .55em 0;
-          font-size: .89em;
-        }
-        .reveal .stop-track { display: flex; align-items: center; gap: .45em; }
-        .reveal .stop-bar { height: 1.4em; background: #2c6664; width: var(--bar-width); }
-        .reveal .stop-value { font-weight: bold; white-space: nowrap; }
-        .reveal .rate-columns { margin-top: 1.1em; }
-        .reveal .rate-columns strong { color: #2c6664; }
-        .reveal .rate-example { margin-top: 1em; }
-        .reveal .reference { font-size: .74em; }
-        .reveal .reference a { text-decoration: underline; }
-        </style>
 ---
 
 ## What the records cover
 
 One row per recorded vehicle stop in 2015
 
-:::: {.columns .city-counts}
+:::: {.columns}
 
 ::: {.column width="34%"}
 **384,006**\
@@ -78,8 +40,7 @@ San Francisco
 
 ::::
 
-[Vehicle stops grouped by city and day of week\
-Data from the Stanford Open Policing Project]{.small-context}
+Data from the Stanford Open Policing Project
 
 ::: {.notes}
 Data, about 60 seconds. The city departments collected the records. The Stanford Open Policing Project standardized them. The query filtered each city table to vehicle stops in 2015, counted the rows by weekday within each city, and used UNION ALL to stack the weekday totals.
@@ -87,30 +48,9 @@ Data, about 60 seconds. The city departments collected the records. The Stanford
 
 ## Fewest recorded stops on Sundays
 
-Across Los Angeles, San Diego, and San Francisco
+San Diego recorded **21,499 stops on Tuesdays** and **10,147 on Sundays**.
 
-```{=html}
-<figure class="stop-chart" role="img" aria-label="San Diego recorded vehicle stops across 2015. Tuesday had the highest total by day of week at 21,499. Sunday had the lowest at 10,147. Both bars start at zero.">
-  <figcaption>San Diego’s highest and lowest totals by day of week in 2015</figcaption>
-  <div class="stop-row">
-    <span>Tuesday</span>
-    <div class="stop-track">
-      <span class="stop-bar" style="--bar-width: 79%"></span>
-      <span class="stop-value">21,499</span>
-    </div>
-  </div>
-  <div class="stop-row">
-    <span>Sunday</span>
-    <div class="stop-track">
-      <span class="stop-bar" style="--bar-width: 37.29%"></span>
-      <span class="stop-value">10,147</span>
-    </div>
-  </div>
-</figure>
-```
-
-[52 Tuesdays and 52 Sundays in 2015\
-Data from the Stanford Open Policing Project]{.small-context}
+![](images/traffic-stops-by-day.png){fig-alt="Three bar charts show that Sunday had the fewest recorded vehicle stops in Los Angeles, San Diego, and San Francisco in 2015. Tuesday was highest in San Diego. Wednesday was highest in Los Angeles and San Francisco." width="92%"}
 
 ::: {.notes}
 Finding, about 90 seconds. Point out Sunday as the lowest day in all three cities. Use San Diego to show what that looks like. Tuesday was San Diego’s highest day. Wednesday was highest in Los Angeles and San Francisco. Each bar covers all occurrences of that weekday during the year.
@@ -118,7 +58,7 @@ Finding, about 90 seconds. Point out Sunday as the lowest day in all three citie
 
 ## What we need to compare stop rates
 
-:::: {.columns .rate-columns}
+:::: {.columns}
 
 ::: {.column width="49%"}
 **Available**\
@@ -132,20 +72,16 @@ Recorded vehicle stops by city and day of week
 
 ::::
 
-::: {.rate-example}
 **A comparison for city planners**\
 Recorded stops per 1,000 vehicle trips
-:::
 
-[Other factors to investigate include patrol schedules and reporting practices.]{.small-context}
+Other factors to investigate include patrol schedules and reporting practices.
 
 ::: {.notes}
 Close, about 80 seconds. Explain that dividing by trips accounts for differences in how much driving took place. A rate still leaves the cause open. Return to the observed finding about recorded stops on Sundays. The planned spoken slides total about 4 minutes and 20 seconds.
 :::
 
-## Sources
-
-::: {.reference}
+## Sources {.smaller}
 **Data**\
 [Stanford Open Policing Project](https://openpolicing.stanford.edu/data/). Standardized police department vehicle stop records. This analysis used the April 1, 2020 versions of the three city tables.
 
@@ -154,6 +90,5 @@ Pierson, E., Simoiu, C., Overgoor, J., Corbett-Davies, S., Jenson, D., Shoemaker
 
 **Portfolio analysis**\
 [Traffic Stops in Three California Cities](traffic-stops.html)
-:::
 
-[Slide wording and format adapted with ChatGPT (OpenAI, December 2026). Review by Claude (Anthropic, December 2026).]{.small-context}
+Slide wording and format adapted with ChatGPT (OpenAI, December 2026). Review by Claude (Anthropic, December 2026).
